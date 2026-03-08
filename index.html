@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Validar Cédula Dominicana</title>
+
+<script>
+
+function validarCedula(){
+
+    var cedula = document.getElementById("cedula").value.replace(/-/g,"");
+
+    if(cedula.length != 11){
+        document.getElementById("resultado").innerHTML="La cédula debe tener 11 dígitos";
+        return;
+    }
+
+    var suma = 0;
+    var multiplo = 1;
+
+    for(var i=0; i<cedula.length; i++){
+
+        var num = parseInt(cedula.charAt(i)) * multiplo;
+
+        if(num > 9){
+            num = Math.floor(num/10) + (num % 10);
+        }
+
+        suma += num;
+
+        multiplo = (multiplo==1)?2:1;
+    }
+
+    if(suma % 10 == 0){
+        document.getElementById("resultado").innerHTML="CÉDULA ES CORRECTA";
+    }else{
+        document.getElementById("resultado").innerHTML="CÉDULA ES INCORRECTA";
+    }
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Validación de Cédula Dominicana (Módulo 10)</h2>
+
+Ingrese la cédula:<br><br>
+
+<input type="text" id="cedula" placeholder="00000000000">
+
+<br><br>
+
+<button onclick="validarCedula()">Validar</button>
+
+<h3 id="resultado"></h3>
+
+</body>
+</html>
